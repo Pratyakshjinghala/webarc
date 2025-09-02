@@ -10,7 +10,7 @@ export default function Footer() {
                 <div className="row g-5">
                     <div className="col-lg-3 col-md-6">
                         <a href="index.html">
-                            <h1 className="text-white fw-bold d-block">Shop<span className="text-secondary">Karo</span> </h1>
+                            <h1 className="text-white fw-bold d-block">Web<span className="text-secondary">Arc</span> </h1>
                         </a>
                         <p className="mt-4 text-light">Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta facere delectus qui placeat inventore consectetur repellendus optio debitis.</p>
                         <div className="d-flex hightech-link">

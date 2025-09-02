@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import HeroSection from "../../../Components/HeroSection";
 import AdminSidebar from "../../../Components/AdminSidebar";
 import { Link } from "react-router-dom";
@@ -6,6 +6,7 @@ import formvalidators from "../../../formvalidatiors/formvalidators";
 import imagevalidatiors from "../../../formvalidatiors/imagevalidatiors";
 
 export default function AdminCreateMaincategory() {
+  let [MaincategoryStateData, setMaincategoryStateData] = useState([])
   let [data, setData] = useState({
     name: "",
     pic: "",
@@ -19,7 +20,7 @@ export default function AdminCreateMaincategory() {
 
   function getInputData(e) {
     let name = e.target.name;
-    let value = e.target.files ? "/product/" + e.target.files[0].name : e.target.value;
+    let value = e.target.files ? "/maincategory/" + e.target.files[0].name : e.target.value;
 
     if (name !== "active") {
       setError((old) => {
@@ -43,10 +44,50 @@ export default function AdminCreateMaincategory() {
      if(errorItem){
           setShow(true)
      }
+
      else{
-         let response = await fetch()
+      let item = MaincategoryStateData.find(x=>x.name.toLocalLowerCase()===data.name.toLocaleLowerCase())
+      if(item){
+           setShow(true)
+           setError((old)=>{
+            return{
+              ...old,
+              "name":"Maincategory already exist"
+            }
+
+           })
+      }
+      else{
+        let response = await fetch( `${process.env.REACT_APP_BACKEND_SERVER}/maincategory`,{
+          method:"POST",
+          headers:{
+            "content-type":"application/json"
+          },
+          body:JSON.stringify({...data})
+         })
+         response = await response.json()
+      }
+         
+
      }
   }
+
+  useEffect(()=>{
+       (async()=>{
+        
+          let response = await fetch(`${process.env.REACT_APP_BACKEND_SERVER}/maincategory`,{
+           method:"GET",
+           headers:{
+             "content-type":"application/json"
+           },
+          
+          })
+          response = await response.json()
+          setMaincategoryStateData(response)
+ 
+      
+       })()
+  },[])
   return (
     <>
       <HeroSection title="Admin - Maincategory" />

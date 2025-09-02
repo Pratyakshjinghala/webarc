@@ -30,7 +30,7 @@ export default function Navbar() {
             <div className="mx-5">
                 <nav className="navbar navbar-dark navbar-expand-lg py-0">
                     <Link to="/" className="navbar-brand">
-                        <h1 className="text-white fw-bold d-block">Shop<span className="text-secondary">Karo</span> </h1>
+                        <h1 className="text-white fw-bold d-block">Web<span className="text-secondary">Arc</span> </h1>
                     </Link>
                     <button type="button" className="navbar-toggler me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                         <span className="navbar-toggler-icon"></span>
@@ -39,7 +39,7 @@ export default function Navbar() {
                         <div className="navbar-nav ms-auto mx-xl-auto p-0">
                             <NavLink to="/" className="nav-item nav-link  text-secondary">Home</NavLink>
                             <NavLink to="/about" className="nav-item nav-link">About</NavLink>
-                            <NavLink to="/shop" className="nav-item nav-link">Shop</NavLink>
+                           
                             <NavLink to="features" className="nav-item nav-link">Features</NavLink>
                             <NavLink to="/testimonials" className="nav-item nav-link">Testimonials</NavLink>
                             <NavLink to="/contactus" className="nav-item nav-link">Contact Us</NavLink> 
